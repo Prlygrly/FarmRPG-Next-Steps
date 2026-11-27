@@ -26,6 +26,8 @@ generated: { by: claude-code/opus-5.5, at: 2026-09-30T12:00:00Z }
 - Full perks + perfect stirring: Onion Soup 1 h -> 37m27s, 2 h meals -> 1h7m9s, Mushroom Stew 3 h -> 1h31m52s, Acorn Pie 24 h -> 5h0m28s.[^wiki-cooking]
 - Players rarely stir perfectly (1-4 interaction rounds a meal); never assume perfect.[^player]
 
+- Miner's Delight (added 2026-11-24): a 10-charge meal; finishing a Mining floor goes down 2 floors instead of 1. Needs Cid's
+  quest done, 30 friendship with Cid and Mining 30. Stacks with event extra-floor bonuses.[^player]
 - Crunchy Omelette: everything collected from pets comes with 50% more. It can only be made in April, so it's a
   special item, but some usually go around in giveaways.[^player]
 

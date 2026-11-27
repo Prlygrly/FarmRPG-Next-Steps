@@ -1,5 +1,8 @@
 # Update log
 
+## 2026-11-26
+* **Update**: from the 2026-11-25 game update notes: [Mining](/mechanics/mining.md) Miner's Delight and event extra floors; [Cooking](/mechanics/cooking.md) Miner's Delight; [Perks](/data/perks.md) Wheel Motor II. Thanksgiving mini-event 2026-11-26 to 29 (+10% skill XP, Market silver, mastery bonus) isn't modelled.
+
 ## 2026-11-24
 * **Creation**: [Mining](/mechanics/mining.md) and [Mining zones](/data/mining.md) from the player's Library pastes (Mining, Mining Drops, Floor Rewards, Skill Level Rewards) and Mine pages, plus buddy.farm zone rates (tools/snapshot-mining.js).
 

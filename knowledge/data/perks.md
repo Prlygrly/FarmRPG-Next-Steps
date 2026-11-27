@@ -234,7 +234,7 @@ Sell price = base x (1 + sell bonus) x mastery bonus; see [[silver]].
 | Animal Show I-III | +4 featured animals on profile | 30 / 60 / 90 Gold |
 
 ## Wheel of Borgen Upgrades
-Wheel Boost (bigger rewards), Wheel Credit (lower AC cost), Wheel Bonus (15% chance of much bigger rewards), Wheel Grease (faster), Wheel Motor (Spin 10x). Costs ?.
+Wheel Boost (bigger rewards), Wheel Credit (lower AC cost), Wheel Bonus (15% chance of much bigger rewards), Wheel Grease (faster), Wheel Motor (Spin 10x), Wheel Motor II (Spin 20x, needs Wheel Motor; added 2026-11-25). Costs ?.
 
 ## Miscellaneous Upgrades
 | Upgrade | Effect | Cost |

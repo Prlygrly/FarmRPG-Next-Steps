@@ -84,6 +84,12 @@ generated: { by: claude-code/opus-5.5, at: 2026-11-24T06:00:00Z }
   level; finishing a floor gives a lot (scales with depth and attempts left, capped). Charms raise manual mining XP in their zone.[^library]
 - buddy.farm lists average XP and Silver value per hit for each zone and floor band (in mining.js).[^buddy]
 
+# Going down faster
+
+- Miner's Delight (meal, 10 charges): finishing a floor goes down 2 floors instead of 1. Needs Cid's quest, 30 friendship with Cid
+  and Mining 30. Stacks with event bonuses.[^update]
+- Events can add a chance of an extra floor (Thanksgiving 2026-11-26 to 29: 10%).[^update]
+
 # Rewards
 
 - Floor rewards are claimed on each zone's info page at floors 10, 25, 50, 100, 150 ... 1,000 (lists in mining.js). Floor 50 gives a
@@ -96,3 +102,4 @@ generated: { by: claude-code/opus-5.5, at: 2026-11-24T06:00:00Z }
 [^library]: FarmRPG Library: Mining, Mining Drops, Mining Floor Rewards, Skill Level Rewards.
 [^page]: The player's Mine page and Spring Cave page.
 [^buddy]: buddy.farm mining locations.
+[^update]: Game update notes, 2026-11-24 and 2026-11-25 (pasted by the player 2026-11-26).
