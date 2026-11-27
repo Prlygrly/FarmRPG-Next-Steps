@@ -50,7 +50,7 @@ with a source.
 
 ## Tabs
 - **Next steps**: what to do next, quickest first; Tower levels (next 10 to all, AK-only levels can fold); AK plan; Leveling up.
-- **Quests**: what each quest still needs, its cost and reward (titles fold an entry; "Show one" pins one quest's next step on top); the wishing well's free tosses for today.
+- **Quests**: what each quest still needs, its cost and reward (titles fold an entry; "Focus" shows one quest alone, with all its steps in order); the wishing well's free tosses for today.
 - **Best use**: where to spend nets and drinks, trips (what a planned exploring trip brings), what to plant, daily overflow, before you collect pet items (what would void), kitchen, silver goal, exploring drinks (items per gold: Arnold Palmers, Apple Ciders or Orange Juice).
 - **Checklist**: daily and monthly reset checklists (from the Library), and the Steak Market (sell Truffles today?).
 - **Reference**: how the game works as the planner understands it (pigs, the Temple, bank interest, exploring drinks…), with sources; searchable.
