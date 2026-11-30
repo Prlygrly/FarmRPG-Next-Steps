@@ -4456,7 +4456,11 @@ main.grid-on .card.mono > .mono-list > li:last-child { border-bottom: 1px solid 
     const costOf = c => c.ready ? -1 : c.rank === 4 ? Infinity : c.cost;
     if (qs === "deadline") cards.sort((a, b) => (a.rank === 8) - (b.rank === 8) || a.days - b.days || a.rank - b.rank || b.score - a.score);
     else if (qs === "closest") cards.sort((a, b) => (a.rank === 8) - (b.rank === 8) || costOf(a) - costOf(b) || b.score - a.score);
-    $("quest-sort").innerHTML = `Sort: ${Object.entries(qsorts).map(([k, v]) => `<a href="#" data-qsort="${k}"${qs === k ? ' style="font-weight:700"' : ""}>${v}</a>`).join(" · ")}`;
+    // Quests with no data (not in buddy.farm yet, or a request page never pasted): a quiet count, titles on hover
+    const noInfo = cards.filter(c => !c.need && c.rank !== 8).map(c => c.q.name);
+    const tipT = noInfo.length ? `No info yet for: ${noInfo.join("; ")}. Paste each one's own request page (open it from Help Needed, copy the whole page) and the planner can work on it.` : "";
+    $("quest-sort").innerHTML = `Sort: ${Object.entries(qsorts).map(([k, v]) => `<a href="#" data-qsort="${k}"${qs === k ? ' style="font-weight:700"' : ""}>${v}</a>`).join(" · ")}` +
+      (noInfo.length ? ` <span class="tip" style="float:right" data-tip="${esc(tipT)}" aria-label="${esc(tipT)}" tabindex="0">${noInfo.length} without info ⓘ</span>` : "");
     // Monotask: ready to turn in, then a special ending within a week, then the fewest AP to finish
     const open = cards.filter(c => c.rank < 8 && c.need);
     const mq = open.find(c => c.ready) || open.filter(c => c.days <= 7 && c.rank !== 4).sort((a, b) => a.days - b.days)[0]
