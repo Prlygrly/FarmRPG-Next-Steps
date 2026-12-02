@@ -36,6 +36,10 @@ with a source.
 - Preview: `node test/serve.js`, then open http://localhost:5174 (any static server works).
 - Tests: `for t in test/*.test.js; do node $t; done`.
 - Fixtures (`test/fixtures/`) use made-up numbers and no chat or usernames. Keep it that way.
+- Nightly data refresh (`.github/workflows/refresh-data.yml`, 09:00 UTC or by hand from the Actions tab): new and changed
+  quests and new items from buddy.farm. When something changed it opens or updates one "Data refresh" PR that lists
+  what (`tools/data-diff.js`); merging it publishes. Needs "Allow GitHub Actions to create and approve pull requests"
+  (Settings > Actions > General). The quests refresh won't write a file noticeably shorter than the last one.
 - In the page console: `__planner.state()`, `__planner.last()`, `__planner.render()`, `__planner.coster()`.
 
 ## Files

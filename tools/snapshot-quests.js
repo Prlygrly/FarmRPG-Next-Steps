@@ -64,6 +64,13 @@ async function get(url) {
   else root.QUESTS = QUESTS;
 })(typeof window !== "undefined" ? window : globalThis);
 `;
+  // Unattended runs (nightly Action): a bad night on buddy.farm must not replace good data with a short file
+  let before = 0;
+  try { before = Object.keys(require(path.join(root, "quests.js")).quests).length; } catch (e) {}
+  if (Object.keys(quests).length < before * 0.98 || missing.length > 20) {
+    console.error(`Not written: ${Object.keys(quests).length} quests (had ${before}), ${missing.length} not found. buddy.farm may be having trouble.`);
+    process.exit(1);
+  }
   fs.writeFileSync(path.join(root, "quests.js"), out);
   console.log(`${Object.keys(quests).length} quests, ${(out.length / 1024).toFixed(0)} KB`);
   if (missing.length) console.log(`not found (${missing.length}): ${missing.slice(0, 20).join(", ")}${missing.length > 20 ? "…" : ""}`);

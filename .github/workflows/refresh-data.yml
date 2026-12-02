@@ -1,0 +1,65 @@
+# Nightly data refresh: new and changed quests and new items from buddy.farm. Opens (or updates) one "Data refresh"
+# PR when something really changed; nothing goes live until the owner merges it. Run it by hand from the Actions tab too.
+name: Data refresh
+
+on:
+  schedule:
+    - cron: "0 9 * * *"        # 09:00 UTC, about 4am US Eastern
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Quests first: new quests bring new item names for the items refresh. Both refuse to write a short file.
+      - name: Refresh quests
+        run: node tools/snapshot-quests.js
+
+      - name: Refresh items
+        run: node tools/snapshot-items.js
+
+      - name: What changed
+        id: diff
+        run: |
+          node tools/data-diff.js > /tmp/changes.md
+          if [ -s /tmp/changes.md ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            cat /tmp/changes.md
+          else
+            echo "Nothing new (only the date line changed)."
+          fi
+
+      # Same as a manual push: stamp a new ?v= so browsers fetch the new data
+      - name: Bump version
+        if: steps.diff.outputs.changed == 'true'
+        run: node tools/bump-version.js
+
+      - name: Open or update the PR
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: data-refresh
+          delete-branch: true
+          commit-message: "Data refresh from buddy.farm"
+          title: "Data refresh"
+          body-path: /tmp/changes.md
+          add-paths: |
+            quests.js
+            items.js
+            reference.js
+            index.html
