@@ -70,10 +70,6 @@ with a source.
   like the All Pet Items paste.
 - Animal buildings (Chicken Coop, Pasture, Pig Pen): read their pages, animal prices included, so Slow grinds' Maxed line
   can price them. Waits on a Pig Pen copy after the next slaughter (with prices) and Coop / Pasture copies.
-- Quests not in the data yet (new or seasonal, before buddy.farm has them): paste the quest's own page to track it, the same
-  way as personal requests. Request pages already fill in a Help Needed quest with the same name (questList / matchReq);
-  check that an ordinary NPC quest page reads too, and point the "Not in the quest data" line at pasting it. (Started: the
-  Quests tab shows "N without info" with the titles and a paste hint on hover.)
 - Friendship: read the Friendship Levels page (levels, gifts to the next level).
 - Parked: Grape Juices in days of the daily limit; Beets in cap-sized chunks per Grape Juice round.
 - Ideas: a plan-by-place view;

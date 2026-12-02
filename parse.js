@@ -182,11 +182,12 @@
       if (!section) continue;
       if (/^(Request Totals|Use a PHR Voucher|Community Center)\b/i.test(l)) { section = null; continue; }
       if (l === "READY!") { if (last) last.ready = true; continue; }
+      if (/^\d+(?:\.\d+)?%$/.test(l)) continue;                    // progress (Dec 2026): "86.66%" before the name
       // Any dash (-, –, —) and any spacing before "Main Quest" / "Side Request", since copies differ
       const req = l.match(/^Request from (.+?)(?:\s*[-–—]\s*(Main Quest|Side Request))?\s*$/i);
       const avail = l.match(/^Available (.+)$/);
       if ((req || avail) && name.length) {
-        last = { name: name.join(" "), section, npc: req ? req[1] : null, kind: req && req[2] ? (/main/i.test(req[2]) ? "main" : "side") : null, ready: false, dates: avail ? avail[1] : null };
+        last = { name: name.join(" ").replace(/^\d+(?:\.\d+)?%\s*/, ""), section, npc: req ? req[1] : null, kind: req && req[2] ? (/main/i.test(req[2]) ? "main" : "side") : null, ready: false, dates: avail ? avail[1] : null };
         out.push(last);
         name = [];
         continue;

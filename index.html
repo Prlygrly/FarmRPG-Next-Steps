@@ -4392,7 +4392,7 @@ main.grid-on .card.mono > .mono-list > li:last-child { border-bottom: 1px solid 
       const data = questData(q);
       if (!data) return { q, html: q.section === "personal"
         ? `<li><strong>${esc(q.npc || "A")}'s personal request</strong><span class="small muted">Paste this request's page to see what it needs.</span></li>`
-        : `<li><strong>${esc(q.name)}</strong><span class="small muted">Not in the quest data (it may have ended).</span></li>`, rank: q.section === "personal" ? 7 : 9 };   // listed last
+        : `<li><strong>${esc(q.name)}</strong><span class="small muted">Not in the quest data yet. Open it from Help Needed, copy the whole page and paste it here to track it.</span></li>`, rank: q.section === "personal" ? 7 : 9 };   // listed last
       const n = questNeeds(data, p);
       const ready = !n.missing.length && !n.levels.length;
       const days = questDays(q, data);

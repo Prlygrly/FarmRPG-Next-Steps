@@ -311,3 +311,11 @@ console.log("parse tests passed");
   assert.strictEqual(detectPage(t), "craftworks");
   assert.deepStrictEqual(parseCraftworks(t), { items: [{ name: "Twine", paused: false }, { name: "Rope", paused: true }, { name: "Coal Thing", paused: false }], count: 3, slots: 13 });
 }
+
+// Help Needed with progress (Dec 2026): a percentage on its own line or before the name isn't part of the name
+{
+  const { parseQuests } = require("../parse.js");
+  const t = ["Active Requests (3)", "86.66%", "Problems Start Arising III", "Request from Thomas", "0.68% A Fool And Their Money II", "Request from Cecil", "Paws To Write A Letter I", "Request from Holger", "READY!", "Request Totals"].join("\n");
+  assert.deepStrictEqual(parseQuests(t).map(q => [q.name, q.npc, q.ready]),
+    [["Problems Start Arising III", "Thomas", false], ["A Fool And Their Money II", "Cecil", false], ["Paws To Write A Letter I", "Holger", true]]);
+}
